@@ -4,15 +4,21 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import tseslint from 'typescript-eslint';
 
-export default [
+export default tseslint.config(
   { ignores: ['dist'] },
 
   js.configs.recommended,
-  ...tseslint.configs.recommendedTypeChecked,
-  ...tseslint.configs.stylisticTypeChecked,
 
   {
+    // Die typbasierten Regelsätze brauchen Typinformationen und gelten daher nur
+    // für die Quellen, die von den tsconfig-Projekten unten erfasst werden.
+    // Reine JS-Dateien (z.B. diese Config) stehen in keiner tsconfig und würden
+    // sonst beim Laden von Regeln wie `await-thenable` einen Fehler auslösen.
     files: ['**/*.{ts,tsx}'],
+    extends: [
+      ...tseslint.configs.recommendedTypeChecked,
+      ...tseslint.configs.stylisticTypeChecked,
+    ],
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
@@ -35,4 +41,4 @@ export default [
       '@typescript-eslint/explicit-function-return-type': 'off',
     },
   },
-];
+);
