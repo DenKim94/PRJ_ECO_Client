@@ -80,6 +80,36 @@ body {
   overflow-x: hidden;
 }
 
+// Farbangleichung der unteren Browserleiste (iOS-Safari ab Version 26)
+//
+// Safari 26 ignoriert <meta name="theme-color">. Die Leisten oben und unten
+// werden stattdessen eingefärbt:
+// * mit der Hintergrundfarbe eines fixierten Elements, das an der jeweiligen
+//   Kante anliegt (z.B. die MobileMenuBar), sonst
+// * mit der background-color des <body>. Der Verlauf aus background-image
+//   wird dabei ignoriert.
+//
+// Im Dark Mode verläuft der Hintergrund von --color-background (oben) zu
+// --color-surface (unten). Ohne fixiertes Element am unteren Rand (z.B. auf
+// der Login-Seite) übernimmt die untere Leiste daher die obere Verlaufsfarbe
+// und wirkt wie ein dunkler Balken. Dieses Element liegt in der Endfarbe des
+// Verlaufs an der unteren Kante und ist dadurch optisch unsichtbar.
+// Im Light Mode ist der Hintergrund einfarbig, das Element wird nicht benötigt.
+.browser-bottom-edge {
+  display: none;
+}
+
+:root[data-theme='dark'] .browser-bottom-edge {
+  display: block;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var.$spacing-md;
+  background-color: var(--color-surface);
+  z-index: 0;
+}
+
 #root {
   display: flex;
   flex-direction: column;
